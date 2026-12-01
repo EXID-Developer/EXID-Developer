@@ -1,0 +1,12 @@
+title: EXID
+description: Java, Spring, React로 만든 프로젝트와 개발 기록
+url: https://exid-developer.github.io
+baseurl: /EXID-Developer
+lang: ko
+permalink: /blog/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

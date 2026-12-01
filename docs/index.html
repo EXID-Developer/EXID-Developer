@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EXID의 프로젝트와 Java, Spring, React 개발 기록">
+  <meta name="color-scheme" content="dark">
+  <title>EXID · 개발 포트폴리오</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="EXID 포트폴리오 홈"><span class="mark" aria-hidden="true">✳</span> EXID<span class="accent">.</span></a>
+    <a class="github" href="https://github.com/EXID-Developer">GitHub</a>
+  </header>
+  <main class="workspace">
+    <aside class="profile" aria-label="EXID 프로필">
+      <figure class="stage">
+        <model-viewer src="./assets/exid-bot.glb" poster="./assets/exid-bot.png" alt="민트색 안테나와 두 눈이 있는 작은 로봇"
+          camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="22deg 77deg 4.8m"
+          min-camera-orbit="auto 45deg 3.6m" max-camera-orbit="auto 100deg 7m" field-of-view="30deg" shadow-intensity="1">
+          <img slot="poster" class="poster" src="./assets/exid-bot.png" alt="">
+        </model-viewer>
+        <figcaption>드래그해서 로봇 돌려보기</figcaption>
+      </figure>
+      <div class="profile-copy">
+        <h2>EXID</h2>
+        <p>Java · Spring · React</p>
+        <a href="https://github.com/EXID-Developer">@EXID-Developer</a>
+      </div>
+    </aside>
+    <div class="main-pane">
+      <nav class="tabs" aria-label="포트폴리오 메뉴">
+        <a href="#about" aria-current="location">소개</a>
+        <a href="#projects">프로젝트</a>
+        <a href="./blog/">블로그</a>
+      </nav>
+      <section class="panel" id="about">
+        <p class="eyebrow" lang="en">DEVELOPER PORTFOLIO</p>
+        <h1>안녕하세요,<br> <span>EXID</span>입니다.</h1>
+        <p class="lede">Java와 Spring으로 서버를 만들고, React로 화면을 구현합니다. Spring AI로 웹 애플리케이션에 AI를 연결하는 방법도 공부하고 있어요.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">프로젝트 보기</a>
+          <a class="button" href="./blog/">개발 블로그</a>
+        </div>
+        <div class="stack">
+          <h2>사용하는 기술</h2>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>MyBatis</li><li>React</li><li>TypeScript</li><li>Spring AI</li></ul>
+        </div>
+      </section>
+      <section class="panel" id="projects">
+        <p class="eyebrow" lang="en">SELECTED PROJECTS</p>
+        <h1>프로젝트</h1>
+        <div class="project-grid">
+          <a class="project" href="https://github.com/EXID-Developer/damso">
+            <span>React · TypeScript · Vite</span><h2>damso</h2><p>React와 TypeScript로 작업한 웹 프런트엔드입니다.</p>
+          </a>
+          <a class="project" href="https://github.com/EXID-Developer/SpringAiBasic">
+            <span>Java · Spring AI</span><h2>SpringAiBasic</h2><p>Spring Boot로 Spring AI의 기본 사용법을 실습하는 저장소입니다.</p>
+          </a>
+          <a class="project" href="https://github.com/EXID-Developer/SpringBootMyBatis">
+            <span>Java · MyBatis · WebSocket</span><h2>SpringBootMyBatis</h2><p>게시판과 실시간 채팅을 구현한 Spring Boot 웹 애플리케이션입니다.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">EXID <span aria-hidden="true">·</span> <a href="https://github.com/jekyller/PanelCV">PanelCV에서 영감을 받은 디자인</a></footer>
+  <script>
+    const tabs = document.querySelectorAll('.tabs a[href^="#"]');
+    function selectSection() {
+      const active = location.hash === '#projects' ? '#projects' : '#about';
+      for (const tab of tabs) {
+        if (tab.hash === active) tab.setAttribute('aria-current', 'location');
+        else tab.removeAttribute('aria-current');
+      }
+    }
+    addEventListener('hashchange', selectSection);
+    selectSection();
+  </script>
+</body>
+</html>

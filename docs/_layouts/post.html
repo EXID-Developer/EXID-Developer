@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{{ page.title | escape }} · EXID</title>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="{{ '/' | relative_url }}"><span class="mark" aria-hidden="true">✳</span> EXID<span class="accent">.</span></a>
+    <a class="github" href="https://github.com/EXID-Developer">GitHub</a>
+  </header>
+  <main class="reading">
+    <nav class="tabs" aria-label="포트폴리오 메뉴">
+      <a href="{{ '/' | relative_url }}#about">소개</a>
+      <a href="{{ '/' | relative_url }}#projects">프로젝트</a>
+      <a href="{{ '/blog/' | relative_url }}" {% if page.url == '/blog/' %}aria-current="page"{% endif %}>블로그</a>
+    </nav>
+    <article class="prose">
+      <p class="eyebrow" lang="en">DEV BLOG</p>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% endif %}
+      {{ content }}
+    </article>
+  </main>
+</body>
+</html>
